@@ -19,12 +19,10 @@
 # time only: the published kit carries the files, and a published version
 # never changes when that repository does.
 
-# The sample app keeps its .git: the learner works in a Git clone, as in the
-# Compose setup.
 FROM scratch AS project
 ARG PROJECT_REPO
 ARG PROJECT_REF
-ADD --keep-git-dir=true ${PROJECT_REPO}#${PROJECT_REF} /
+ADD --keep-git-dir=false ${PROJECT_REPO}#${PROJECT_REF} /
 
 FROM alpine:3.22 AS build
 ARG TARGETARCH
@@ -105,8 +103,6 @@ cat > "$project/.vscode/settings.json" <<JSON
   "redhat.telemetry.enabled": false
 }
 JSON
-mkdir -p "$project/.git/info"
-echo ".vscode/" >> "$project/.git/info/exclude"
 chown -R 1000:1000 "$project"
 EOF
 

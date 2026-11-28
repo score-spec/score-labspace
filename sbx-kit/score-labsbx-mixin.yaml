@@ -37,8 +37,8 @@ provides: ["labspace-content@0.2.0"]
 # BUILD phase: where the sample app comes from. The Dockerfile checks out
 # projectRepo at projectRef as the project the learner works on; the published
 # kit carries the files, so the sandbox needs no access to GitHub for them.
-# projectRef is pinned, so a rebuild gives the same sample app: to take a
-# newer one, move it and bump `version`. Override it for one build with
+# projectRef follows `main`, like the Compose setup's git clone: every build
+# takes the sample app's latest commit. Pin a commit for one build with
 # --build-arg projectRef=<commit>.
 args:
   projectRepo:
@@ -47,7 +47,7 @@ args:
     description: Git repository of the sample app, the project the learner works on
     buildArg: PROJECT_REPO
   projectRef:
-    default: "de6b77b74a26c291ecabf5ad6102f73f09f720a2"
+    default: "main"
     pattern: '^[A-Za-z0-9._/-]+$'
     description: Commit (or tag, or branch) of projectRepo to build from; a commit is reproducible
     buildArg: PROJECT_REF

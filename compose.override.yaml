@@ -29,7 +29,7 @@ configs:
             - /lib/modules
 
   score-favicon:
-    file: ./score-icon-color.svg
+    file: ./labspace/icon.svg
   
   workspace-setup-script:
     content: |

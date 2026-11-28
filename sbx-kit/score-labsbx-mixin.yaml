@@ -20,7 +20,7 @@ description: >-
   The Score Labspace: deploy the same score.yaml file to Docker Compose and to
   Kubernetes with score-compose and score-k8s, to be run by the Labspace kit.
 
-version: "0.1.0"
+version: "0.2.0"
 
 # Becomes the org.opencontainers.image.source annotation, which is what links
 # the published kit to this repository.
@@ -32,7 +32,38 @@ requires: ["labspace >= 0.1.0"]
 
 # One lab per sandbox: a second content kit provides the same name, and the
 # runtime refuses the composition.
-provides: ["labspace-content@0.1.0"]
+provides: ["labspace-content@0.2.0"]
+
+# BUILD phase: where the lab's content comes from. The Dockerfile checks out
+# contentRepo at contentRef and keeps its labspace/ folder, and checks out
+# projectRepo at projectRef as the sample app. The published kit carries the
+# files: the sandbox needs no access to GitHub for them.
+#   - contentRef: CI builds with --build-arg contentRef=<the commit being
+#     built>, so the published kit carries that commit's instructions. `main`
+#     is for a build from a clone (`--kit ./sbx-kit`).
+#   - projectRef: pinned, so a rebuild gives the same sample app; to take a
+#     newer one, move it and bump `version`.
+args:
+  contentRepo:
+    default: "https://github.com/score-spec/score-labspace.git"
+    pattern: '^https://[^[:space:]#]+$'
+    description: Git repository holding the lab's labspace/ folder
+    buildArg: CONTENT_REPO
+  contentRef:
+    default: "main"
+    pattern: '^[A-Za-z0-9._/-]+$'
+    description: Commit (or tag, or branch) of contentRepo to build from; a commit is reproducible
+    buildArg: CONTENT_REF
+  projectRepo:
+    default: "https://github.com/score-spec/sample-score-app.git"
+    pattern: '^https://[^[:space:]#]+$'
+    description: Git repository of the sample app, the project the learner works on
+    buildArg: PROJECT_REPO
+  projectRef:
+    default: "de6b77b74a26c291ecabf5ad6102f73f09f720a2"
+    pattern: '^[A-Za-z0-9._/-]+$'
+    description: Commit (or tag, or branch) of projectRepo to build from; a commit is reproducible
+    buildArg: PROJECT_REF
 
 capabilities:
   # The workload deployed with score-compose listens on port 8080

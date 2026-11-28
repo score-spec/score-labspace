@@ -6,17 +6,28 @@
 #     looks for them (/opt/labspace/content/{labspace,project}),
 #   - the tools the lab uses land in /usr/local/bin.
 #
-# The build context is the repository root (CI, see docs/sbx.md):
-#   docker buildx build . -f sbx-kit/score-labsbx-mixin.yaml
-#
-# The `[e]` wildcard makes the COPY of labspace/ a no-op when the folder isn't
-# in the context, which is the case when sbx builds this folder on its own
-# (`--kit ./sbx-kit` from a clone): the Labspace kit then serves the clone's
-# own labspace/, and seed-project.sh copies the sample app into its project/.
+# The content isn't taken from the build context: BuildKit checks out the two
+# repositories named by the descriptor's args, so the kit is the same whether
+# CI builds it or sbx builds this folder on its own (`--kit ./sbx-kit`):
+#   CONTENT_REPO at CONTENT_REF  this repository; only its labspace/ is kept
+#   PROJECT_REPO at PROJECT_REF  the sample app, the project the learner edits
+# The fetch happens at build time only: the published kit carries the files.
+
+FROM scratch AS content
+ARG CONTENT_REPO
+ARG CONTENT_REF
+ADD --keep-git-dir=false ${CONTENT_REPO}#${CONTENT_REF} /
+
+# The sample app keeps its .git: the learner works in a Git clone, as in the
+# Compose setup.
+FROM scratch AS project
+ARG PROJECT_REPO
+ARG PROJECT_REF
+ADD --keep-git-dir=true ${PROJECT_REPO}#${PROJECT_REF} /
 
 FROM alpine:3.22 AS build
 ARG TARGETARCH
-RUN apk add --no-cache curl git
+RUN apk add --no-cache curl
 
 # Resolve the latest release tag from the GitHub redirect instead of the GitHub
 # API, to avoid hitting the unauthenticated API rate limit.
@@ -80,10 +91,10 @@ project="$(cat /labspace/project-dir)"
 EOF
 
 # The sample app is the project the learner works on.
+COPY --from=project / /out/opt/labspace/content/project
 RUN <<'EOF'
 set -eux
 project=/out/opt/labspace/content/project
-git clone https://github.com/score-spec/sample-score-app "$project"
 mkdir -p "$project/.vscode"
 cat > "$project/.vscode/settings.json" <<JSON
 {
@@ -93,10 +104,11 @@ cat > "$project/.vscode/settings.json" <<JSON
   "redhat.telemetry.enabled": false
 }
 JSON
+mkdir -p "$project/.git/info"
 echo ".vscode/" >> "$project/.git/info/exclude"
 chown -R 1000:1000 "$project"
 EOF
 
 FROM scratch
 COPY --from=build /out /
-COPY labspac[e] /opt/labspace/content/labspace
+COPY --from=content /labspace /opt/labspace/content/labspace

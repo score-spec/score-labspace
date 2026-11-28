@@ -21,7 +21,7 @@ description: >-
   (instructions, sample app, score-compose, score-k8s, kind, kubectl, helm),
   merged into one workload.
 
-version: "0.1.0"
+version: "0.2.0"
 
 # Becomes the org.opencontainers.image.source annotation, which is what links
 # the published kit to this repository.

@@ -48,8 +48,12 @@ jobs:
     with:
       image: docker.io/scorespec/score-labsbx-mixin
       descriptor: sbx-kit/score-labsbx-mixin.yaml
-      # The repository root, so the kit carries labspace/.
-      context: .
+      # The content isn't read from the context: the kit fetches labspace/
+      # from this repository, at the commit being built (the pull request's
+      # head, or the push to main).
+      context: sbx-kit
+      build-args: |
+        contentRef=${{ github.event.pull_request.head.sha || github.sha }}
 
   set:
     needs: mixin

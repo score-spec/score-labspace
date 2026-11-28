@@ -10,7 +10,7 @@ You can run this lab with [`sbx`](https://docs.docker.com/ai/sandboxes/) instead
 This option uses [Sandbox Kits](https://github.com/docker/sandbox-kit-spec), layered onto the `shell` sandbox:
 
 - the **Labspace kit** from [mathieu-benoit/labsbxes](https://github.com/mathieu-benoit/labsbxes), which runs the interface and the IDE;
-- the **content kit** of this repository (in [sbx-kit/](../sbx-kit)), which carries `labspace/` (with the lab's browser tab icon, `labspace/icon.svg`), the sample app, the lab's tools (`score-compose`, `score-k8s`, `kind`, `kubectl` and `helm`), the port of the app deployed with `score-compose` (`8080`) and the network access the lab needs. It requires the Labspace kit: `sbx` refuses to start it without it.
+- the **content kit** of this repository (in [sbx-kit/](../sbx-kit)), which carries `labspace/` (with the lab's browser tab icon, `labspace/icon.svg`), the sample app ([score-spec/sample-score-app](https://github.com/score-spec/sample-score-app)), the lab's tools (`score-compose`, `score-k8s`, `kind`, `kubectl` and `helm`), the port of the app deployed with `score-compose` (`8080`) and the network access the lab needs. It requires the Labspace kit: `sbx` refuses to start it without it.
 
 They are also published together as one reference: the **kit set** [score-labsbx.yaml](../score-labsbx.yaml) merges the two with the `shell` sandbox into a single workload kit, `docker.io/scorespec/score-labsbx` (see [Kit sets](https://docs.docker.com/ai/sandboxes/customize/author/kit-sets/)).
 
@@ -53,7 +53,7 @@ From a clone of this repository, you can run the local version of the content ki
 sbx run shell --kit ghcr.io/mathieu-benoit/labsbxes/labspace:latest --kit ./sbx-kit -p 3030:3030 -p 8085:8085 -p 8080:8080 --name score-lab -d
 ```
 
-`sbx` builds `./sbx-kit` on its own, so that local kit carries the lab's tools but not its instructions: the Labspace kit serves the clone's own `labspace/`, and the IDE opens the clone's `project/` folder, into which the kit copies the sample app at the first start (it is ignored by Git, see [.gitignore](../.gitignore)). Run it from the clone, not from an empty folder. Add `--kit-arg devMode=true` to see markdown edits live.
+`sbx` builds `./sbx-kit` on its own, and that local kit carries the instructions of this repository's `main` branch, but the clone's own `labspace/` takes priority: the Labspace kit serves it, and the IDE opens the clone's `project/` folder, into which the kit copies the sample app at the first start (it is ignored by Git, see [.gitignore](../.gitignore)). Run it from the clone, not from an empty folder. Add `--kit-arg devMode=true` to see markdown edits live.
 
 ## Tear down the lab
 
@@ -78,7 +78,8 @@ A few things differ from the Compose setup, and the content kit takes care of th
 Both kits are published by [.github/workflows/publish-kit.yaml](../.github/workflows/publish-kit.yaml) on every push to `main`: first the content kit, `docker.io/scorespec/score-labsbx-mixin`, then the kit set, `docker.io/scorespec/score-labsbx`, so the set always includes the content kit just published (and the newest `shell` and Labspace kits).
 
 - For each, `:latest` and `:sha-<short>` follow `main`, and `:<version>` (from `version:` in [sbx-kit/score-labsbx-mixin.yaml](../sbx-kit/score-labsbx-mixin.yaml) and [score-labsbx.yaml](../score-labsbx.yaml)) is published the first time that version reaches `main` and never overwritten, so bump `version:` to release a new one.
-- The content kit is built from the repository root (`docker buildx build . -f sbx-kit/score-labsbx-mixin.yaml`), which is how the published kit carries `labspace/`.
+- The content kit doesn't take the lab's content from the build context: its build checks out `labspace/` from this repository and the sample app from [score-spec/sample-score-app](https://github.com/score-spec/sample-score-app), with `ADD <repo>#<ref>`, so it is the same whether CI builds it or `sbx` builds `./sbx-kit`. Their two repositories and refs are the kit's args (`contentRepo`/`contentRef` and `projectRepo`/`projectRef` in [sbx-kit/score-labsbx-mixin.yaml](../sbx-kit/score-labsbx-mixin.yaml)). CI passes the commit it builds as `contentRef`, so the published kit carries that commit's instructions. `projectRef` is pinned to a commit of the sample app: to take a newer one, move it and bump `version:`. For a one-off build: `docker buildx build sbx-kit -f sbx-kit/score-labsbx-mixin.yaml --build-arg contentRef=<commit> --build-arg projectRef=<commit>`.
+- The fetch happens at build time: the published kit carries the files, so the sandbox needs no access to GitHub for them, and a published version doesn't change when either repository does.
 - Pull requests only build and validate the content kit, with [kit-tck](https://github.com/docker/sandbox-kit-spec).
 - The content kit always installs the latest `score-compose`, `score-k8s`, `kind`, `kubectl` and `helm` releases, at the time it is built.
 - They are pushed to the `scorespec` Docker Hub organization like the Compose Labspace ([publish-labspace.yaml](../.github/workflows/publish-labspace.yaml)), with the same OIDC login.

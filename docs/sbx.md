@@ -10,7 +10,7 @@ You can run this lab with [`sbx`](https://docs.docker.com/ai/sandboxes/) instead
 This option uses [Sandbox Kits](https://github.com/docker/sandbox-kit-spec), layered onto the `shell` sandbox:
 
 - the **Labspace kit** from [mathieu-benoit/labsbxes](https://github.com/mathieu-benoit/labsbxes), which runs the interface and the IDE;
-- the **content kit** of this repository (in [sbx-kit/](../sbx-kit)), which carries `labspace/`, the sample app, the lab's tools (`score-compose`, `score-k8s`, `kind`, `kubectl` and `helm`), the port of the app deployed with `score-compose` (`8080`) and the network access the lab needs. It requires the Labspace kit: `sbx` refuses to start it without it.
+- the **content kit** of this repository (in [sbx-kit/](../sbx-kit)), which carries `labspace/` (with the lab's browser tab icon, `labspace/icon.svg`), the sample app, the lab's tools (`score-compose`, `score-k8s`, `kind`, `kubectl` and `helm`), the port of the app deployed with `score-compose` (`8080`) and the network access the lab needs. It requires the Labspace kit: `sbx` refuses to start it without it.
 
 They are also published together as one reference: the **kit set** [score-labsbx.yaml](../score-labsbx.yaml) merges the two with the `shell` sandbox into a single workload kit, `docker.io/scorespec/score-labsbx` (see [Kit sets](https://docs.docker.com/ai/sandboxes/customize/author/kit-sets/)).
 

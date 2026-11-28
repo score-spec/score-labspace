@@ -34,26 +34,13 @@ requires: ["labspace >= 0.1.0"]
 # runtime refuses the composition.
 provides: ["labspace-content@0.2.0"]
 
-# BUILD phase: where the lab's content comes from. The Dockerfile checks out
-# contentRepo at contentRef and keeps its labspace/ folder, and checks out
-# projectRepo at projectRef as the sample app. The published kit carries the
-# files: the sandbox needs no access to GitHub for them.
-#   - contentRef: CI builds with --build-arg contentRef=<the commit being
-#     built>, so the published kit carries that commit's instructions. `main`
-#     is for a build from a clone (`--kit ./sbx-kit`).
-#   - projectRef: pinned, so a rebuild gives the same sample app; to take a
-#     newer one, move it and bump `version`.
+# BUILD phase: where the sample app comes from. The Dockerfile checks out
+# projectRepo at projectRef as the project the learner works on; the published
+# kit carries the files, so the sandbox needs no access to GitHub for them.
+# projectRef is pinned, so a rebuild gives the same sample app: to take a
+# newer one, move it and bump `version`. Override it for one build with
+# --build-arg projectRef=<commit>.
 args:
-  contentRepo:
-    default: "https://github.com/score-spec/score-labspace.git"
-    pattern: '^https://[^[:space:]#]+$'
-    description: Git repository holding the lab's labspace/ folder
-    buildArg: CONTENT_REPO
-  contentRef:
-    default: "main"
-    pattern: '^[A-Za-z0-9._/-]+$'
-    description: Commit (or tag, or branch) of contentRepo to build from; a commit is reproducible
-    buildArg: CONTENT_REF
   projectRepo:
     default: "https://github.com/score-spec/sample-score-app.git"
     pattern: '^https://[^[:space:]#]+$'

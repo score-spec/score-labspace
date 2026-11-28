@@ -6,17 +6,18 @@
 #     looks for them (/opt/labspace/content/{labspace,project}),
 #   - the tools the lab uses land in /usr/local/bin.
 #
-# The content isn't taken from the build context: BuildKit checks out the two
-# repositories named by the descriptor's args, so the kit is the same whether
-# CI builds it or sbx builds this folder on its own (`--kit ./sbx-kit`):
-#   CONTENT_REPO at CONTENT_REF  this repository; only its labspace/ is kept
-#   PROJECT_REPO at PROJECT_REF  the sample app, the project the learner edits
-# The fetch happens at build time only: the published kit carries the files.
-
-FROM scratch AS content
-ARG CONTENT_REPO
-ARG CONTENT_REF
-ADD --keep-git-dir=false ${CONTENT_REPO}#${CONTENT_REF} /
+# The build context is the repository root (CI, see docs/sbx.md):
+#   docker buildx build . -f sbx-kit/score-labsbx-mixin.yaml
+#
+# The `[e]` wildcard makes the COPY of labspace/ a no-op when the folder isn't
+# in the context, which is the case when sbx builds this folder on its own
+# (`--kit ./sbx-kit` from a clone): the Labspace kit then serves the clone's
+# own labspace/, and seed-project.sh copies the sample app into its project/.
+#
+# The sample app isn't in this repository: BuildKit checks out PROJECT_REPO at
+# PROJECT_REF (both from the descriptor's args). The fetch happens at build
+# time only: the published kit carries the files, and a published version
+# never changes when that repository does.
 
 # The sample app keeps its .git: the learner works in a Git clone, as in the
 # Compose setup.
@@ -111,4 +112,4 @@ EOF
 
 FROM scratch
 COPY --from=build /out /
-COPY --from=content /labspace /opt/labspace/content/labspace
+COPY labspac[e] /opt/labspace/content/labspace

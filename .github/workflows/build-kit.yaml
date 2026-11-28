@@ -27,11 +27,6 @@ on:
         required: false
         type: string
         default: "."
-      build-args:
-        description: Build args, one NAME=value per line (the kit's args, e.g. contentRef=<commit>)
-        required: false
-        type: string
-        default: ""
 
 permissions:
   contents: read
@@ -130,7 +125,6 @@ jobs:
         with:
           context: ${{ inputs.context }}
           file: ${{ inputs.descriptor }}
-          build-args: ${{ inputs.build-args }}
           platforms: linux/amd64,linux/arm64
           provenance: mode=min
           sbom: false

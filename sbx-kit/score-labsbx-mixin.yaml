@@ -30,9 +30,10 @@ sourceUrl: https://github.com/score-spec/score-labspace
 # resolution instead of producing a sandbox with files and nothing to show them.
 requires: ["labspace >= 0.1.0"]
 
-# One lab per sandbox: a second content kit provides the same name, and the
-# runtime refuses the composition.
-provides: ["labspace-content@0.1.0"]
+# What this kit is: the Score Labspace's content. Unlike labsbxes' examples,
+# it doesn't provide the shared `labspace-content` name, so sbx doesn't refuse
+# another lab's content kit in the same sandbox: run one lab per sandbox.
+provides: ["score-labspace@0.1.0"]
 
 capabilities:
   # The workload deployed with score-compose listens on port 8080

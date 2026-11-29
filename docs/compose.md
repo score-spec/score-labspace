@@ -10,7 +10,7 @@ You can run this Labspace in its latest version from any folder:
 docker compose -f oci://scorespec/score-labspace:latest up
 ```
 
-Then open the Labspace in your web browser: http://localhost:3030.
+Then open the Labspace in your web browser: <http://localhost:3030>.
 
 ## Contribute to the lab
 
@@ -28,7 +28,7 @@ On Windows with PowerShell:
 $Env:CONTENT_PATH = (Get-Location).Path; docker compose up --watch
 ```
 
-Then open the Labspace in your web browser: http://localhost:3030.
+Then open the Labspace in your web browser: <http://localhost:3030>.
 
 The stack is defined by [compose.yaml](../compose.yaml), which includes the labspace-infra development stack, and [compose.override.yaml](../compose.override.yaml), which points it at this repository and installs the lab's tools in the workspace.
 

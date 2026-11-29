@@ -22,6 +22,8 @@ You will be guided through instructions to run command lines with tools already 
 - **[With Docker Compose](https://score-spec.github.io/score-labspace/compose.html)**: the Labspace on the labspace-infra Compose stack, anywhere Docker/Podman and Docker/Podman Compose are installed.
 - **[Simulated, in your browser](https://score-spec.github.io/score-labspace/simspace/)**: a [Simspace](https://github.com/dockersamples/simspace) with a scripted terminal, nothing to install.
 
+Outside of the lab, the lab's tools (`score-compose`, `score-k8s`, `kind`, `kubectl` and `helm`) are also a kit of their own, `docker.io/scorespec/score-dev`, to use Score in any Docker Sandbox: `sbx run claude --kit docker.io/scorespec/score-dev:latest`. See [sbx-kits/score-dev](sbx-kits/score-dev/README.md).
+
 ## Contribute to this Labspace
 
 To contribute to the content of this Labspace, it's easy, it's just about `.md` files under the `/labspace` folder or feel free to file any issues [there](https://github.com/score-spec/score-labspace/issues), thanks, much appreciated!

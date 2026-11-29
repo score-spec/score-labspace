@@ -1,0 +1,66 @@
+# syntax=docker/sandbox-kit:3
+#
+# The Score Labspace as a content kit for Docker Sandboxes. It carries the
+# lab's instructions (labspace/) and the sample app the learner works on; the
+# interface and the IDE come from the Labspace kit published by
+# https://github.com/mathieu-benoit/labsbxes, and the tools the lab uses
+# (score-compose, score-k8s, kind, kubectl, helm) from the score-dev kit
+# (../score-dev).
+#
+#   sbx run shell \
+#     --kit ghcr.io/mathieu-benoit/labsbxes/labspace:latest \
+#     --kit docker.io/scorespec/score-dev:latest \
+#     --kit docker.io/scorespec/score-labsbx-mixin:latest \
+#     -p 3030:3030 -p 8085:8085 -p 8080:8080 --name score-lab
+#
+# See docs/sbx.md, and score-labsbx.yaml for the same thing as one reference.
+schemaVersion: "3"
+kind: mixin
+
+displayName: Score Labspace (content)
+description: >-
+  The Score Labspace: deploy the same score.yaml file to Docker Compose and to
+  Kubernetes with score-compose and score-k8s, to be run by the Labspace kit
+  with the score-dev kit.
+
+version: "0.2.0"
+
+# Becomes the org.opencontainers.image.source annotation, which is what links
+# the published kit to this repository.
+sourceUrl: https://github.com/score-spec/score-labspace
+
+# The Labspace kit provides `labspace`, the score-dev kit the lab's tools.
+# Composing this kit without either fails at resolution instead of producing a
+# sandbox where the lab can't run.
+requires: ["labspace >= 0.1.0", "score-dev >= 0.1.0"]
+
+# What this kit is: the Score Labspace's content. Unlike labsbxes' examples,
+# it doesn't provide the shared `labspace-content` name, so sbx doesn't refuse
+# another lab's content kit in the same sandbox: run one lab per sandbox.
+provides: ["score-labspace@0.2.0"]
+
+capabilities:
+  # What the lab needs on top of the score-dev kit's network access.
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          # Docker Hardened Images, used by the sample app's Dockerfile.
+          - dhi.io
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        # Score files validation and autocompletion in VS Code, based on the
+        # Score JSON schema (the settings are in the project's .vscode/settings.json):
+        # https://docs.score.dev/docs/score-specification/ide-linter-autocomplete/
+        - command: code-server --install-extension redhat.vscode-yaml@2.0.0
+          user: "1000"
+          description: Install the VS Code YAML extension
+
+      startup:
+        # Run from a clone (--kit ./sbx-kits/score-labsbx-mixin), the IDE opens
+        # the clone's project/ folder, which has no sample app: copy it there once.
+        - command: /opt/score-labspace/seed-project.sh
+          user: "1000"
+          description: Copy the sample app into the project folder when it has none

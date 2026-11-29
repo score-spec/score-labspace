@@ -77,7 +77,7 @@ A few things differ from the Compose setup, and the content kit takes care of th
 
 Both kits are published by [.github/workflows/publish-kit.yaml](../.github/workflows/publish-kit.yaml) on every push to `main`: first the content kit, `docker.io/scorespec/score-labsbx-mixin`, then the kit set, `docker.io/scorespec/score-labsbx`, so the set always includes the content kit just published (and the newest `shell` and Labspace kits).
 
-- For each, `:latest` and `:sha-<short>` follow `main`, and `:<version>` (from `version:` in [sbx-kit/score-labsbx-mixin.yaml](../sbx-kit/score-labsbx-mixin.yaml) and [score-labsbx.yaml](../score-labsbx.yaml)) is published the first time that version reaches `main` and never overwritten, so bump `version:` to release a new one.
+- For each, only `:latest` is published, and it follows `main`.
 - The content kit is built from the repository root (`docker buildx build . -f sbx-kit/score-labsbx-mixin.yaml`), which is how the published kit carries `labspace/`.
 - Pull requests only build and validate the content kit, with [kit-tck](https://github.com/docker/sandbox-kit-spec).
 - The content kit always installs the latest `score-compose`, `score-k8s`, `kind`, `kubectl` and `helm` releases, at the time it is built.

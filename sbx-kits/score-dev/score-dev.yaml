@@ -68,9 +68,23 @@ capabilities:
           # NGINX Gateway Fabric's.
           - ghcr.io
           - pkg-containers.githubusercontent.com
+          # Open VSX, where code-server installs the YAML extension from.
+          - open-vsx.org
+          - openvsx.eclipsecontent.org
 
   - type: com.docker.sandbox/lifecycle@1
     config:
+      install:
+        # Score files validation and autocompletion in VS Code, based on the
+        # Score JSON schema (mapped to score.yaml and *.score.yaml files in
+        # code-server's machine settings, see score-dev.dockerfile):
+        # https://docs.score.dev/docs/score-specification/ide-linter-autocomplete/
+        # Only when the sandbox has code-server, from a kit such as the
+        # Labspace kit: the tools work without it.
+        - command: sh -c 'command -v code-server >/dev/null 2>&1 || exit 0; code-server --install-extension redhat.vscode-yaml@2.0.0'
+          user: "1000"
+          description: Install the VS Code YAML extension in code-server, when there is one
+
       startup:
         # The sandbox VM has no /dev/kmsg, and the kubelet of the Kind node
         # fails to start without it. Docker passes it through to the

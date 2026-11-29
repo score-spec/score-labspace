@@ -41,12 +41,13 @@ kubectl apply -f manifests.yaml
 ## What the kit sets up
 
 - **Port `8080`**: the workload deployed with `score-compose` listens on it (`http://<dns>.localhost:8080`, the default `route` provisioner). `sbx` picks the host port (`sbx port ls <name>`); add `-p 8080:8080` to open the same URL from your own web browser.
-- **Network access**: Docker Hub (the Kind node image and the workloads' images), `mirror.gcr.io` (the images of the default provisioners), GitHub (releases, raw files such as the Gateway API CRDs) and `ghcr.io` (Helm charts and images, such as the NGINX Gateway Fabric's).
+- **Network access**: Docker Hub (the Kind node image and the workloads' images), `mirror.gcr.io` (the images of the default provisioners), GitHub (releases, raw files such as the Gateway API CRDs), `ghcr.io` (Helm charts and images, such as the NGINX Gateway Fabric's) and Open VSX (the YAML extension).
+- **VS Code**: when the sandbox has `code-server` (from a kit such as the Labspace kit), the kit installs the [YAML extension](https://open-vsx.org/extension/redhat/vscode-yaml) and maps the [Score JSON schema](https://docs.score.dev/docs/score-specification/ide-linter-autocomplete/) to `score.yaml` and `*.score.yaml` files in code-server's machine settings, for validation and autocompletion in any folder. Without `code-server`, it skips both.
 - **Kind in a sandbox**: the sandbox VM has no `/dev/kmsg`, without which the kubelet of a Kind node doesn't start, so a startup hook creates it. The sandbox's network proxy intercepts the TLS connections to Docker Hub with its own CA, which the Kind nodes don't trust, so the kit's `kind` wrapper adds that CA to the nodes after `kind create cluster`.
 
 ## Source
 
-- [score-dev.yaml](score-dev.yaml): the descriptor (port, network policy, startup hook)
-- [score-dev.dockerfile](score-dev.dockerfile): installs the tools and the `kind` wrapper
+- [score-dev.yaml](score-dev.yaml): the descriptor (port, network policy, install and startup hooks)
+- [score-dev.dockerfile](score-dev.dockerfile): installs the tools, the `kind` wrapper and code-server's machine settings
 
 The Score Labspace's content kit, [../score-labsbx-mixin](../score-labsbx-mixin), requires this kit: see [docs/sbx.md](../../docs/sbx.md).

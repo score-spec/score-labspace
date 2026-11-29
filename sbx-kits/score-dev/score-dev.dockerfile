@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1.7
 #
 # The Score tools, as a Docker Sandboxes kit overlay: score-compose, score-k8s,
-# kind (behind a wrapper, see below), kubectl and helm land in /usr/local/bin.
+# kind (behind a wrapper, see below), kubectl and helm land in /usr/local/bin,
+# and code-server's machine settings map the Score JSON schema.
 #
 #   docker buildx build sbx-kits/score-dev -f sbx-kits/score-dev/score-dev.yaml
 #
@@ -61,6 +62,21 @@ for cluster in $(/usr/local/lib/score-dev/kind get clusters 2>/dev/null); do
 done
 kubectl wait nodes --all --for=condition=Ready --timeout=180s >/dev/null
 EOF
+
+# code-server's machine settings, read for every folder it opens: map the
+# Score JSON schema to score.yaml and *.score.yaml files, for the YAML
+# extension the install hook adds. Machine settings, not user settings, so they
+# don't replace the user settings another kit ships (the Labspace kit does).
+# Owned by the sandbox's agent user, like the rest of its home.
+COPY <<'EOF' /out/home/agent/.local/share/code-server/Machine/settings.json
+{
+  "yaml.schemas": {
+    "https://raw.githubusercontent.com/score-spec/spec/main/score-v1b1.json": ["score.yaml", "*.score.yaml"]
+  },
+  "redhat.telemetry.enabled": false
+}
+EOF
+RUN chown -R 1000:1000 /out/home/agent
 
 FROM scratch
 COPY --from=build /out /

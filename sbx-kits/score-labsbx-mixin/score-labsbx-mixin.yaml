@@ -48,16 +48,10 @@ capabilities:
           # Docker Hardened Images, used by the sample app's Dockerfile.
           - dhi.io
 
+  # The VS Code YAML extension comes from the score-dev kit, which installs it
+  # in the Labspace kit's code-server.
   - type: com.docker.sandbox/lifecycle@1
     config:
-      install:
-        # Score files validation and autocompletion in VS Code, based on the
-        # Score JSON schema (the settings are in the project's .vscode/settings.json):
-        # https://docs.score.dev/docs/score-specification/ide-linter-autocomplete/
-        - command: code-server --install-extension redhat.vscode-yaml@2.0.0
-          user: "1000"
-          description: Install the VS Code YAML extension
-
       startup:
         # Run from a clone (--kit ./sbx-kits/score-labsbx-mixin), the IDE opens
         # the clone's project/ folder, which has no sample app: copy it there once.

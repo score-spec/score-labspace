@@ -28,7 +28,10 @@ project="$(cat /labspace/project-dir)"
 [ -f "$project/score.yaml" ] || cp -rn /opt/labspace/content/project/. "$project/"
 EOF
 
-# The sample app is the project the learner works on.
+# The sample app is the project the learner works on. Its .vscode/settings.json
+# maps the Score JSON schema like the score-dev kit's code-server machine
+# settings do; the lab keeps the file because its instructions link to it
+# (labspace/02-score-spec.md).
 RUN <<'EOF'
 set -eux
 project=/out/opt/labspace/content/project

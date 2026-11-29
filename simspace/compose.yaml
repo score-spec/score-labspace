@@ -18,6 +18,8 @@ services:
     volumes:
       - ./labs:/usr/local/app/public/labs
       - ../labspace/images:/usr/local/app/public/labs/score/images:ro
+      # The Score logo as the tab icon and header logo, as on the published site.
+      - ../labspace/icon.svg:/usr/local/app/public/docker.svg:ro
 
   # One-shot validator: checks every lab under labs/.
   validate:

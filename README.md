@@ -28,4 +28,4 @@ Outside of the lab, the lab's tools (`score-compose`, `score-k8s`, `kind`, `kube
 
 To contribute to the content of this Labspace, it's easy, it's just about `.md` files under the `/labspace` folder or feel free to file any issues [there](https://github.com/score-spec/score-labspace/issues), thanks, much appreciated!
 
-[docs/sbx.md](docs/sbx.md) and [docs/compose.md](docs/compose.md) also cover running the lab from a clone of this repository, and how it is tested and published. The Simspace's source is in [simspace/](simspace) (see its [README](simspace/README.md)), and the site's in [site/](site).
+[docs/sbx.md](docs/sbx.md) and [docs/compose.md](docs/compose.md) also cover running the lab from a clone of this repository, and how it is published. The Simspace's source is in [simspace/](simspace) (see its [README](simspace/README.md)), and the site's in [site/](site).

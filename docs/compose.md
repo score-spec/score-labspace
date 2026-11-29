@@ -56,8 +56,6 @@ $Env:CONTENT_PATH = (Get-Location).Path; docker compose down --volumes
 
 The containers and the Kind cluster created during the lab run on your Docker engine: the lab's "Clean up" section removes them.
 
-## How it is tested and published
-
-Every pull request runs the [Test Labspace](../.github/workflows/test-labspace.yaml) workflow: it starts the Labspace and runs every `bash` code block of the lab in order, like a learner would. A `bash` block directly followed by a `none` block starting with `Error:` is expected to fail with that error message, and blocks with the `no-run-button` metadata are skipped. See [lab-to-script.py](../.github/scripts/lab-to-script.py) for the details.
+## How it is published
 
 [publish-labspace.yaml](../.github/workflows/publish-labspace.yaml) publishes the Labspace to `scorespec/score-labspace` on Docker Hub on every push to `main`, with the [publish-labspace-action](https://github.com/dockersamples/publish-labspace-action).

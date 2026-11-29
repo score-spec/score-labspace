@@ -14,7 +14,7 @@ name: publish-kit
 #
 # Each kit is built by build-kit.yaml: on pull requests nothing is pushed (the
 # kit is built to a local OCI layout and checked with kit-tck); on main it is
-# published as :latest, :sha-<short> and, the first time, :<version>.
+# published as :latest.
 #
 # Pull requests only build the mixin: the set would be built from the
 # published :latest mixin, not the one the pull request changes.

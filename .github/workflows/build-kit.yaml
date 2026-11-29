@@ -6,9 +6,7 @@ name: build-kit
 # OIDC, with the DOCKER_HUB_ORG and DOCKER_HUB_OIDC_CONNECTION_ID variables.
 #
 #   pull request                nothing pushed: built to a local OCI layout, checked with kit-tck
-#   push to main / manual run   :latest and :sha-<short>, plus :<version from the descriptor>
-#   on main                     the first time that version is published (a published version
-#                               is never overwritten: bump version: to release a new one)
+#   push to main / manual run   :latest only
 #   manual run elsewhere        build only
 
 on:
@@ -88,32 +86,22 @@ jobs:
           registry-auth: |
             - username: ${{ vars.DOCKER_HUB_ORG }}
 
-      # :latest and :sha-<short> move with main; :<version> is immutable, so it
-      # is only added the first time that version is published.
+      # Only :latest is published, and it moves with main.
       - name: Resolve tags
         id: tags
         env:
           PUBLISH: ${{ steps.meta.outputs.publish }}
           IMAGE: ${{ steps.meta.outputs.image }}
-          VERSION: ${{ steps.meta.outputs.version }}
-          DESCRIPTOR: ${{ inputs.descriptor }}
         run: |
           set -euo pipefail
           if [ "$PUBLISH" != "true" ]; then
-            tags="${IMAGE}:ci-build"
-            primary="${IMAGE}:ci-build"
+            tag="${IMAGE}:ci-build"
           else
-            tags="${IMAGE}:latest,${IMAGE}:sha-${GITHUB_SHA::7}"
-            primary="${IMAGE}:sha-${GITHUB_SHA::7}"
-            if docker buildx imagetools inspect "${IMAGE}:${VERSION}" > /dev/null 2>&1; then
-              echo "::notice::${IMAGE}:${VERSION} already exists; publishing :latest and :sha-${GITHUB_SHA::7} only. Bump version: in $DESCRIPTOR to release a new version."
-            else
-              tags="${IMAGE}:${VERSION},${tags}"
-            fi
+            tag="${IMAGE}:latest"
           fi
           {
-            echo "tags=$tags"
-            echo "primary=$primary"
+            echo "tags=$tag"
+            echo "primary=$tag"
           } >> "$GITHUB_OUTPUT"
 
       # The `# syntax=docker/sandbox-kit:3` line of the descriptor makes BuildKit

@@ -42,10 +42,6 @@
             Nothing to clean up on your machine afterwards: <code>sbx rm</code> removes everything the lab created.
             Then open <code>http://localhost:3030</code>.
           </p>
-          <p class="note">
-            <span class="material-symbols-outlined" aria-hidden="true">info</span>
-            <span>No AI agent is involved: Docker Sandboxes runs its plain <code>shell</code> sandbox, and you type every command yourself.</span>
-          </p>
           <div class="cmd">
             <code>sbx run docker.io/scorespec/score-labsbx:latest -p 3030:3030 -p 8085:8085 -p 8080:8080 --name score-lab -d</code>
             <button class="copy" type="button" aria-label="Copy the command" title="Copy"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>

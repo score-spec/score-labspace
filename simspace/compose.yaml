@@ -12,7 +12,14 @@ services:
   # Live preview. Edits to ./labs show on browser refresh.
   dev:
     image: ${SIMSPACE_AUTHORING_IMAGE:-dockersamples/simspace-authoring:latest}
-    command: npm run dev
+    # Loads score-theme.css last, as on the published site (publish-pages.yaml).
+    command:
+      - sh
+      - -c
+      - >-
+        grep -q score-theme.css index.html ||
+        sed -i 's|</body>|<link rel="stylesheet" href="./score-theme.css" /></body>|' index.html;
+        exec npm run dev
     ports:
       - "5173:5173"
     volumes:
@@ -20,6 +27,8 @@ services:
       - ../labspace/images:/usr/local/app/public/labs/score/images:ro
       # The Score logo as the tab icon and header logo, as on the published site.
       - ../labspace/icon.svg:/usr/local/app/public/docker.svg:ro
+      # The Score colors instead of the Simspace's blue.
+      - ./score-theme.css:/usr/local/app/public/score-theme.css:ro
 
   # One-shot validator: checks every lab under labs/.
   validate:

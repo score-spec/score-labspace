@@ -4,7 +4,8 @@
 
 Each docs/<name>.md becomes <out>/<name>.html, in the landing page's look.
 Links to other docs pages stay on the site (<name>.html); links to the rest of
-the repository (../...) point to it on GitHub. The "Contribute to the lab" and
+the repository (../...) point to it on GitHub, and links to http://localhost
+open in a new tab. The "Contribute to the lab" and
 "How ... published" sections are left out, and so is anything between
 <!-- github-only --> and <!-- /github-only -->.
 """
@@ -74,6 +75,10 @@ def rewrite_link(match: re.Match) -> str:
         href = f"{REPO}/{kind}/main/{path.rstrip('/')}"
     elif re.fullmatch(r"[\w-]+\.md(#.*)?", href):
         href = re.sub(r"\.md", ".html", href, count=1)
+    elif href.startswith("http://localhost"):
+        # The lab running on the reader's machine: a new tab, so these
+        # instructions stay open next to it.
+        return f'href="{href}" target="_blank" rel="noopener"'
     return f'href="{href}"'
 
 

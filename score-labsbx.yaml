@@ -10,14 +10,15 @@
 # The members must be published registry references. The build records each
 # member's digest, so a published set never changes: a new version of a member
 # reaches learners when the set is rebuilt, which the publish-kit workflow does
-# on every push to main, right after it publishes the score-dev and content kits.
+# on every push to main, right after it publishes the score-dev-mixin and
+# content kits.
 schemaVersion: "3"
 kind: set
 
 displayName: Score Labspace (Labspace on Docker Sandboxes)
 description: >-
   The Score Labspace, ready to run: the `shell` sandbox (bash and a Docker
-  engine), the Labspace kit (interface and IDE), the score-dev kit
+  engine), the Labspace kit (interface and IDE), the score-dev-mixin kit
   (score-compose, score-k8s, kind, kubectl, helm) and the lab's content kit
   (instructions, sample app), merged into one workload.
 
@@ -33,8 +34,8 @@ kits:
   - ref: docker.io/sbx/shell:latest
   # Labspace interface and VS Code (code-server). Provides `labspace`.
   - ref: ghcr.io/mathieu-benoit/labsbxes/labspace:latest
-  # The Score tools (sbx-kits/score-dev/). Provides `score-dev`.
-  - ref: docker.io/scorespec/score-dev:latest
+  # The Score tools (sbx-kits/score-dev-mixin/). Provides `score-dev`.
+  - ref: docker.io/scorespec/score-dev-mixin:latest
   # This lab's content (sbx-kits/score-labsbx-mixin/), which requires the two
   # kits above.
   - ref: docker.io/scorespec/score-labsbx-mixin:latest

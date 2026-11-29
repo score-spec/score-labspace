@@ -4,7 +4,7 @@
 # workspace setup script in compose.override.yaml, done at build time: the
 # lab's instructions and the sample app land where the Labspace kit looks for
 # them (/opt/labspace/content/{labspace,project}). The tools the lab uses come
-# from the score-dev kit (../score-dev).
+# from the score-dev-mixin kit (../score-dev-mixin).
 #
 # The build context is the repository root (CI, see docs/sbx.md):
 #   docker buildx build . -f sbx-kits/score-labsbx-mixin/score-labsbx-mixin.yaml
@@ -29,7 +29,7 @@ project="$(cat /labspace/project-dir)"
 EOF
 
 # The sample app is the project the learner works on. The Score JSON schema
-# mapping for VS Code comes from the score-dev kit (code-server's machine
+# mapping for VS Code comes from the score-dev-mixin kit (code-server's machine
 # settings), not from a .vscode/ folder in the project.
 RUN <<'EOF'
 set -eux

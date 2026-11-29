@@ -5,8 +5,8 @@
 # score.yaml file with score-compose to the sandbox's own Docker engine, or with
 # score-k8s to a Kind cluster running in it.
 #
-#   sbx run claude --kit docker.io/scorespec/score-dev:latest
-#   sbx run shell --kit docker.io/scorespec/score-dev:latest
+#   sbx run claude --kit docker.io/scorespec/score-dev-mixin:latest
+#   sbx run shell --kit docker.io/scorespec/score-dev-mixin:latest
 #
 # The Score Labspace's content kit (../score-labsbx-mixin) requires this kit.
 # See README.md.
@@ -77,7 +77,7 @@ capabilities:
       install:
         # Score files validation and autocompletion in VS Code, based on the
         # Score JSON schema (mapped to score.yaml and *.score.yaml files in
-        # code-server's machine settings, see score-dev.dockerfile):
+        # code-server's machine settings, see score-dev-mixin.dockerfile):
         # https://docs.score.dev/docs/score-specification/ide-linter-autocomplete/
         # Only when the sandbox has code-server, from a kit such as the
         # Labspace kit: the tools work without it.

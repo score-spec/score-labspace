@@ -4,12 +4,12 @@
 # lab's instructions (labspace/) and the sample app the learner works on; the
 # interface and the IDE come from the Labspace kit published by
 # https://github.com/mathieu-benoit/labsbxes, and the tools the lab uses
-# (score-compose, score-k8s, kind, kubectl, helm) from the score-dev kit
-# (../score-dev).
+# (score-compose, score-k8s, kind, kubectl, helm) from the score-dev-mixin kit
+# (../score-dev-mixin).
 #
 #   sbx run shell \
 #     --kit ghcr.io/mathieu-benoit/labsbxes/labspace:latest \
-#     --kit docker.io/scorespec/score-dev:latest \
+#     --kit docker.io/scorespec/score-dev-mixin:latest \
 #     --kit docker.io/scorespec/score-labsbx-mixin:latest \
 #     -p 3030:3030 -p 8085:8085 -p 8080:8080 --name score-lab
 #
@@ -21,7 +21,7 @@ displayName: Score Labspace (content)
 description: >-
   The Score Labspace: deploy the same score.yaml file to Docker Compose and to
   Kubernetes with score-compose and score-k8s, to be run by the Labspace kit
-  with the score-dev kit.
+  with the score-dev-mixin kit.
 
 version: "0.2.0"
 
@@ -29,7 +29,7 @@ version: "0.2.0"
 # the published kit to this repository.
 sourceUrl: https://github.com/score-spec/score-labspace
 
-# The Labspace kit provides `labspace`, the score-dev kit the lab's tools.
+# The Labspace kit provides `labspace`, the score-dev-mixin kit the lab's tools.
 # Composing this kit without either fails at resolution instead of producing a
 # sandbox where the lab can't run.
 requires: ["labspace >= 0.1.0", "score-dev >= 0.1.0"]
@@ -40,7 +40,7 @@ requires: ["labspace >= 0.1.0", "score-dev >= 0.1.0"]
 provides: ["score-labspace@0.2.0"]
 
 capabilities:
-  # What the lab needs on top of the score-dev kit's network access.
+  # What the lab needs on top of the score-dev-mixin kit's network access.
   - type: com.docker.sandbox/network-policy@1
     config:
       runtime:
@@ -49,7 +49,7 @@ capabilities:
           - dhi.io
 
   # The VS Code YAML extension and the Score JSON schema mapping come from the
-  # score-dev kit, which sets them up in the Labspace kit's code-server.
+  # score-dev-mixin kit, which sets them up in the Labspace kit's code-server.
   - type: com.docker.sandbox/lifecycle@1
     config:
       startup:

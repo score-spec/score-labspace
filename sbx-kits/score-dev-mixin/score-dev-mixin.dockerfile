@@ -4,7 +4,7 @@
 # kind (behind a wrapper, see below), kubectl and helm land in /usr/local/bin,
 # and code-server's machine settings map the Score JSON schema.
 #
-#   docker buildx build sbx-kits/score-dev -f sbx-kits/score-dev/score-dev.yaml
+#   docker buildx build sbx-kits/score-dev-mixin -f sbx-kits/score-dev-mixin/score-dev-mixin.yaml
 #
 # Every build installs the latest release of each tool.
 

@@ -1,6 +1,6 @@
 # Score kit for Docker Sandboxes
 
-`docker.io/scorespec/score-dev`
+`docker.io/scorespec/score-dev-mixin`
 
 A [Sandbox Kit](https://github.com/docker/sandbox-kit-spec) (mixin) that adds the [Score](https://score.dev) tools to any [Docker Sandbox](https://docs.docker.com/ai/sandboxes/), with or without an agent:
 
@@ -14,13 +14,13 @@ Every build installs the latest release of each tool. The kit is published on ev
 From the folder of your project (`sbx run` mounts the current folder as the workspace), add the kit to an agent:
 
 ```bash
-sbx run claude --kit docker.io/scorespec/score-dev:latest
+sbx run claude --kit docker.io/scorespec/score-dev-mixin:latest
 ```
 
 Or to a plain shell, without an agent:
 
 ```bash
-sbx run shell --kit docker.io/scorespec/score-dev:latest
+sbx run shell --kit docker.io/scorespec/score-dev-mixin:latest
 ```
 
 Then, in the sandbox:
@@ -47,7 +47,7 @@ kubectl apply -f manifests.yaml
 
 ## Source
 
-- [score-dev.yaml](score-dev.yaml): the descriptor (port, network policy, install and startup hooks)
-- [score-dev.dockerfile](score-dev.dockerfile): installs the tools, the `kind` wrapper and code-server's machine settings
+- [score-dev-mixin.yaml](score-dev-mixin.yaml): the descriptor (port, network policy, install and startup hooks)
+- [score-dev-mixin.dockerfile](score-dev-mixin.dockerfile): installs the tools, the `kind` wrapper and code-server's machine settings
 
 The Score Labspace's content kit, [../score-labsbx-mixin](../score-labsbx-mixin), requires this kit: see [docs/sbx.md](../../docs/sbx.md).

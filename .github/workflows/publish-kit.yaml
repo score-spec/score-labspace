@@ -2,14 +2,14 @@ name: publish-kit
 
 # Builds and publishes this lab's Docker Sandboxes kits (see docs/sbx.md):
 #
-#   score-dev   sbx-kits/score-dev/score-dev.yaml       the Score tools, for any sandbox
-#                                                       -> docker.io/scorespec/score-dev
-#   mixin       sbx-kits/score-labsbx-mixin/            the lab's content kit
-#                 score-labsbx-mixin.yaml               -> docker.io/scorespec/score-labsbx-mixin
-#   set         score-labsbx.yaml                       a kit set merging the shell sandbox, the
-#                                                       Labspace kit, the score-dev kit and the
-#                                                       content kit into one reference
-#                                                       -> docker.io/scorespec/score-labsbx
+#   score-dev-mixin   sbx-kits/score-dev-mixin/        the Score tools, for any sandbox
+#                       score-dev-mixin.yaml           -> docker.io/scorespec/score-dev-mixin
+#   mixin             sbx-kits/score-labsbx-mixin/     the lab's content kit
+#                       score-labsbx-mixin.yaml        -> docker.io/scorespec/score-labsbx-mixin
+#   set               score-labsbx.yaml                a kit set merging the shell sandbox, the
+#                                                      Labspace kit, the score-dev-mixin kit and
+#                                                      the content kit into one reference
+#                                                      -> docker.io/scorespec/score-labsbx
 #
 # The set runs after the two others: its members are registry references,
 # pinned by digest at build, so building it right after they are published is
@@ -19,8 +19,8 @@ name: publish-kit
 # kit is built to a local OCI layout and checked with kit-tck); on main it is
 # published as :latest.
 #
-# Pull requests only build score-dev and the mixin: the set would be built from
-# the published :latest kits, not the ones the pull request changes.
+# Pull requests only build score-dev-mixin and the mixin: the set would be
+# built from the published :latest kits, not the ones the pull request changes.
 
 on:
   pull_request:
@@ -43,15 +43,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  score-dev:
+  score-dev-mixin:
     uses: ./.github/workflows/build-kit.yaml
     permissions:
       contents: read
       id-token: write # Docker Hub login with OIDC
     with:
-      image: docker.io/scorespec/score-dev
-      descriptor: sbx-kits/score-dev/score-dev.yaml
-      context: sbx-kits/score-dev
+      image: docker.io/scorespec/score-dev-mixin
+      descriptor: sbx-kits/score-dev-mixin/score-dev-mixin.yaml
+      context: sbx-kits/score-dev-mixin
 
   mixin:
     uses: ./.github/workflows/build-kit.yaml
@@ -65,7 +65,7 @@ jobs:
       context: .
 
   set:
-    needs: [score-dev, mixin]
+    needs: [score-dev-mixin, mixin]
     if: github.event_name != 'pull_request'
     uses: ./.github/workflows/build-kit.yaml
     permissions:

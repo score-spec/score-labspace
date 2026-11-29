@@ -48,8 +48,8 @@ capabilities:
           # Docker Hardened Images, used by the sample app's Dockerfile.
           - dhi.io
 
-  # The VS Code YAML extension comes from the score-dev kit, which installs it
-  # in the Labspace kit's code-server.
+  # The VS Code YAML extension and the Score JSON schema mapping come from the
+  # score-dev kit, which sets them up in the Labspace kit's code-server.
   - type: com.docker.sandbox/lifecycle@1
     config:
       startup:

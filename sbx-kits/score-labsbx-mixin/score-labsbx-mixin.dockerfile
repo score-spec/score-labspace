@@ -28,24 +28,13 @@ project="$(cat /labspace/project-dir)"
 [ -f "$project/score.yaml" ] || cp -rn /opt/labspace/content/project/. "$project/"
 EOF
 
-# The sample app is the project the learner works on. Its .vscode/settings.json
-# maps the Score JSON schema like the score-dev kit's code-server machine
-# settings do; the lab keeps the file because its instructions link to it
-# (labspace/02-score-spec.md).
+# The sample app is the project the learner works on. The Score JSON schema
+# mapping for VS Code comes from the score-dev kit (code-server's machine
+# settings), not from a .vscode/ folder in the project.
 RUN <<'EOF'
 set -eux
 project=/out/opt/labspace/content/project
 git clone https://github.com/score-spec/sample-score-app "$project"
-mkdir -p "$project/.vscode"
-cat > "$project/.vscode/settings.json" <<JSON
-{
-  "yaml.schemas": {
-    "https://raw.githubusercontent.com/score-spec/spec/main/score-v1b1.json": ["score.yaml", "*.score.yaml"]
-  },
-  "redhat.telemetry.enabled": false
-}
-JSON
-echo ".vscode/" >> "$project/.git/info/exclude"
 chown -R 1000:1000 "$project"
 EOF
 

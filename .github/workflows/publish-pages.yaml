@@ -104,6 +104,11 @@ jobs:
           # The runtime's docker.svg is its tab icon and header logo: the Score
           # logo instead, the one the hands-on lab uses (labspace/icon.svg).
           cp labspace/icon.svg _site/simspace/docker.svg
+          # The Score colors instead of the runtime's blue: score-theme.css,
+          # loaded last so it overrides the runtime's stylesheet.
+          cp simspace/score-theme.css _site/simspace/score-theme.css
+          sed -i 's|</body>|<link rel="stylesheet" href="./score-theme.css"></body>|' _site/simspace/index.html
+          grep -q 'score-theme.css' _site/simspace/index.html
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/work" \
             "$SIMSPACE_AUTHORING_IMAGE:$SIMSPACE_TAG" \

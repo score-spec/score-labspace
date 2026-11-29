@@ -39,7 +39,7 @@ sbx run shell --kit ghcr.io/mathieu-benoit/labsbxes/labspace:latest --kit docker
 
 The set pins the exact version of each kit it was built with, including `shell`, so it changes only when it is republished; passing the three `:latest` kits onto `shell` picks up each one's newest version.
 
-Then open the Labspace in your web browser: http://localhost:3030.
+Then open the Labspace in your web browser: <http://localhost:3030>.
 
 - `-p 3030:3030` pins the Labspace's address: without it, `sbx` picks a random host port, that `sbx port ls score-lab` lists for the sandbox port `3030`.
 - `-p 8085:8085` is required: the Labspace embeds the IDE at `http://localhost:8085`.

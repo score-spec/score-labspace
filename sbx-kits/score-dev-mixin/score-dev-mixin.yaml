@@ -1,0 +1,95 @@
+# syntax=docker/sandbox-kit:3
+#
+# The Score tools for Docker Sandboxes: score-compose, score-k8s, kind, kubectl
+# and helm, ready to use in any sandbox, with or without an agent. Deploy a
+# score.yaml file with score-compose to the sandbox's own Docker engine, or with
+# score-k8s to a Kind cluster running in it.
+#
+#   sbx run claude --kit docker.io/scorespec/score-dev-mixin:latest
+#   sbx run shell --kit docker.io/scorespec/score-dev-mixin:latest
+#
+# The Score Labspace's content kit (../score-labsbx-mixin) requires this kit.
+# See README.md.
+schemaVersion: "3"
+kind: mixin
+
+displayName: Score (score-compose, score-k8s, kind)
+description: >-
+  The Score implementations score-compose and score-k8s, with kind, kubectl
+  and helm, set up to deploy score.yaml files to the sandbox's Docker engine
+  and to a Kind cluster in it.
+
+version: "0.1.0"
+
+# Becomes the org.opencontainers.image.source annotation, which is what links
+# the published kit to this repository.
+sourceUrl: https://github.com/score-spec/score-labspace
+
+provides: ["score-dev@0.1.0"]
+
+capabilities:
+  # score-compose and Kind run their containers on the sandbox's Docker engine.
+  # Optional: workloads that start their engine on their own still work.
+  - type: com.docker.sandbox/dockerd@1
+    optional: true
+    description: Docker engine for score-compose and the Kind cluster
+
+  # The workload deployed with score-compose listens on port 8080
+  # (http://<dns>.localhost:8080): the default `route` provisioner of
+  # score-compose. sbx picks the host port (sbx port ls <name>), -p 8080:8080
+  # pins it to open the same URL from your own web browser.
+  - type: com.docker.sandbox/port@1
+    config:
+      name: score-compose-app
+      container: 8080
+      transport: tcp
+
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          # Docker Hub: the Kind node image and the workloads' images.
+          - auth.docker.io
+          - registry-1.docker.io
+          - production.cloudflare.docker.com
+          - production.cloudfront.docker.com
+          - docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com
+          # The images used by the default score-compose and score-k8s
+          # provisioners (postgres, nginx, ...).
+          - mirror.gcr.io
+          # Releases and raw files: the Gateway API CRDs, the community
+          # provisioners and patch templates.
+          - github.com
+          - api.github.com
+          - raw.githubusercontent.com
+          - objects.githubusercontent.com
+          - release-assets.githubusercontent.com
+          # GitHub Container Registry: Helm charts and images, such as the
+          # NGINX Gateway Fabric's.
+          - ghcr.io
+          - pkg-containers.githubusercontent.com
+          # Open VSX, where code-server installs the YAML extension from.
+          - open-vsx.org
+          - openvsx.eclipsecontent.org
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        # Score files validation and autocompletion in VS Code, based on the
+        # Score JSON schema (mapped to score.yaml and *.score.yaml files in
+        # code-server's machine settings, see score-dev-mixin.dockerfile):
+        # https://docs.score.dev/docs/score-specification/ide-linter-autocomplete/
+        # Only when the sandbox has code-server, from a kit such as the
+        # Labspace kit: the tools work without it.
+        - command: sh -c 'command -v code-server >/dev/null 2>&1 || exit 0; code-server --install-extension redhat.vscode-yaml@2.0.0'
+          user: "1000"
+          description: Install the VS Code YAML extension in code-server, when there is one
+
+      startup:
+        # The sandbox VM has no /dev/kmsg, and the kubelet of the Kind node
+        # fails to start without it. Docker passes it through to the
+        # privileged Kind node container once it exists. /dev is reset at
+        # every boot, hence a startup hook.
+        - command: sh -c '[ -e /dev/kmsg ] || mknod /dev/kmsg c 1 11'
+          user: "0"
+          description: Create /dev/kmsg for Kind clusters

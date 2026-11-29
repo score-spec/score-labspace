@@ -77,7 +77,7 @@ Resources can also consume the outputs of other resources: the `route` resource 
 
 The Score specification is published as a [JSON schema](https://github.com/score-spec/spec/blob/main/score-v1b1.json). IDEs can use it to validate your Score files and to autocomplete them while you type.
 
-The VS Code of this Labspace is already configured for that: the [YAML extension](https://open-vsx.org/extension/redhat/vscode-yaml) is installed, and the Score JSON schema is mapped to the `score.yaml` and `*.score.yaml` files in the :fileLink[`.vscode/settings.json`]{path=".vscode/settings.json"} file:
+The VS Code of this Labspace is already configured for that: the [YAML extension](https://open-vsx.org/extension/redhat/vscode-yaml) is installed, and the Score JSON schema is mapped to the `score.yaml` and `*.score.yaml` files in VS Code's settings:
 ```json
 {
   "yaml.schemas": {

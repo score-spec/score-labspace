@@ -19,6 +19,7 @@ on:
       - "docs/**"
       - "simspace/**"
       - "labspace/images/**"
+      - "labspace/icon.svg"
       - ".github/workflows/publish-pages.yaml"
   push:
     branches:
@@ -28,6 +29,7 @@ on:
       - "docs/**"
       - "simspace/**"
       - "labspace/images/**"
+      - "labspace/icon.svg"
       - ".github/workflows/publish-pages.yaml"
   workflow_dispatch:
 
@@ -99,6 +101,9 @@ jobs:
           cp -R "$LABS_DIR/." _site/simspace/labs/
           # The simulated lab shows the hands-on lab's images: one copy, in labspace/.
           cp -R labspace/images _site/simspace/labs/score/images
+          # The runtime's docker.svg is its tab icon and header logo: the Score
+          # logo instead, the one the hands-on lab uses (labspace/icon.svg).
+          cp labspace/icon.svg _site/simspace/docker.svg
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/work" \
             "$SIMSPACE_AUTHORING_IMAGE:$SIMSPACE_TAG" \

@@ -33,7 +33,7 @@ kits:
   # in the set (a set may have at most one).
   - ref: docker.io/sbx/shell:latest
   # Labspace interface and VS Code (code-server). Provides `labspace`.
-  - ref: ghcr.io/mathieu-benoit/labsbxes/labspace:latest
+  - ref: ghcr.io/mathieu-benoit/labsbxes/labspace:0.1.15
   # The Score tools (sbx-kits/score-dev-mixin/). Provides `score-dev`.
   - ref: docker.io/scorespec/score-dev-mixin:latest
   # This lab's content (sbx-kits/score-labsbx-mixin/), which requires the two

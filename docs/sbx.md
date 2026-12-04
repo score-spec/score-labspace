@@ -11,7 +11,7 @@ This option uses [Sandbox Kits](https://github.com/docker/sandbox-kit-spec), lay
 
 - the **Labspace kit** from [mathieu-benoit/labsbxes](https://github.com/mathieu-benoit/labsbxes), which runs the interface and the IDE;
 - the **score-dev-mixin kit** of this repository (in [sbx-kits/score-dev-mixin/](../sbx-kits/score-dev-mixin)), which carries the lab's tools (`score-compose`, `score-k8s`, `kind`, `kubectl` and `helm`), the port of the app deployed with `score-compose` (`8080`), the network access they need, and the VS Code YAML extension with the Score JSON schema mapping, set up in the Labspace kit's `code-server`. It doesn't depend on the lab: add it to any sandbox to use Score there (see its [README](../sbx-kits/score-dev-mixin/README.md));
-- the **content kit** of this repository (in [sbx-kits/score-labsbx-mixin/](../sbx-kits/score-labsbx-mixin)), which carries `labspace/` (with the lab's browser tab icon, `labspace/icon.svg`) and the sample app. It requires the Labspace kit and the score-dev-mixin kit: `sbx` refuses to start it without them.
+- the **content kit** of this repository (in [sbx-kits/score-labsbx-mixin/](../sbx-kits/score-labsbx-mixin)), which carries `labspace/` (with the lab's icon, `labspace/icon.svg`, as the browser tab icon and the logo of the instructions header, and its colors, `labspace/theme.css`) and the sample app. It requires the Labspace kit and the score-dev-mixin kit: `sbx` refuses to start it without them.
 
 They are also published together as one reference: the **kit set** [score-labsbx.yaml](../score-labsbx.yaml) merges the three with the `shell` sandbox into a single workload kit, `docker.io/scorespec/score-labsbx` (see [Kit sets](https://docs.docker.com/ai/sandboxes/customize/author/kit-sets/)).
 

@@ -1,0 +1,79 @@
+/*
+ * The Score colors for the Labspace interface, instead of its Docker blue: the
+ * same accent as the lab's site (site/style.css) and the Simspace
+ * (simspace/score-theme.css). The Labspace kit (labsbxes, 0.1.16 and later)
+ * loads this file last, so these overrides win over the interface's own
+ * stylesheet. The interface's colors are Bootstrap variables: --bs-primary
+ * drives the header's accent and progress bar, the Previous/Next buttons, the
+ * section selector and the quote borders.
+ */
+
+/* Bootstrap's primary and link colors. */
+:root,
+[data-bs-theme="light"] {
+  --bs-primary: #b81f68;
+  --bs-primary-rgb: 184, 31, 104;
+  --bs-link-color: #b81f68;
+  --bs-link-color-rgb: 184, 31, 104;
+  --bs-link-hover-color: #93194f;
+  --bs-link-hover-color-rgb: 147, 25, 79;
+  --bs-primary-text-emphasis: #93194f;
+  --bs-primary-bg-subtle: #fce8f1;
+  --bs-primary-border-subtle: #f3b9d3;
+}
+
+[data-bs-theme="dark"] {
+  --bs-primary: #f27aae;
+  --bs-primary-rgb: 242, 122, 174;
+  --bs-link-color: #f27aae;
+  --bs-link-color-rgb: 242, 122, 174;
+  --bs-link-hover-color: #f7a8cb;
+  --bs-link-hover-color-rgb: 247, 168, 203;
+  --bs-primary-text-emphasis: #f7a8cb;
+  --bs-primary-bg-subtle: #3a1529;
+  --bs-primary-border-subtle: #7a2c52;
+}
+
+/* Bootstrap compiles the button colors, so they are set on the classes. */
+.btn-primary {
+  --bs-btn-bg: #b81f68;
+  --bs-btn-border-color: #b81f68;
+  --bs-btn-hover-bg: #9c1a58;
+  --bs-btn-hover-border-color: #93194f;
+  --bs-btn-focus-shadow-rgb: 184, 31, 104;
+  --bs-btn-active-bg: #93194f;
+  --bs-btn-active-border-color: #8a174a;
+  --bs-btn-disabled-bg: #b81f68;
+  --bs-btn-disabled-border-color: #b81f68;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #b81f68;
+  --bs-btn-border-color: #b81f68;
+  --bs-btn-hover-bg: #b81f68;
+  --bs-btn-hover-border-color: #b81f68;
+  --bs-btn-focus-shadow-rgb: 184, 31, 104;
+  --bs-btn-active-bg: #b81f68;
+  --bs-btn-active-border-color: #b81f68;
+  --bs-btn-disabled-color: #b81f68;
+  --bs-btn-disabled-border-color: #b81f68;
+}
+
+/* Inline code in the instructions: blue text on a primary tint by default. */
+.workshop-body {
+  --wb-code-text: #93194f;
+}
+
+[data-bs-theme="dark"] .workshop-body {
+  --wb-code-bg: rgba(242, 122, 174, 0.16);
+  --wb-code-text: #f7a8cb;
+}
+
+/* The "> [!NOTE]" callouts, GitHub blue by default: the accent instead. */
+:root {
+  --rehype-github-alerts-note-color: #b81f68;
+}
+
+[data-bs-theme="dark"] {
+  --rehype-github-alerts-note-color: #f27aae;
+}
